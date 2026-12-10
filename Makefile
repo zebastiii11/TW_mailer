@@ -1,15 +1,16 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -pedantic -g
 
-.PHONY: all clean
+SERVER_FILES = server.cpp commands.cpp mailbox.cpp auth.cpp utils.cpp socket_utils.cpp
+CLIENT_FILES = twmailer-client.cpp socket_utils.cpp
 
-all: twmailer-client twmailer-server
+all: twmailer-server twmailer-client
 
-twmailer-client: twmailer-client.cpp socket_utils.cpp socket_utils.h
-	$(CXX) $(CXXFLAGS) -o twmailer-client twmailer-client.cpp socket_utils.cpp
+twmailer-server: $(SERVER_FILES) *.h
+	$(CXX) $(CXXFLAGS) -o twmailer-server $(SERVER_FILES) -pthread -lldap -llber
 
-twmailer-server: twmailer-server.cpp socket_utils.cpp socket_utils.h
-	$(CXX) $(CXXFLAGS) -o twmailer-server twmailer-server.cpp socket_utils.cpp
+twmailer-client: $(CLIENT_FILES) socket_utils.h
+	$(CXX) $(CXXFLAGS) -o twmailer-client $(CLIENT_FILES)
 
 clean:
-	rm -f twmailer-client twmailer-server
+	rm -f twmailer-server twmailer-client
