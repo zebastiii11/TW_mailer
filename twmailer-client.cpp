@@ -6,6 +6,7 @@
 #include <string>
 #include <sys/socket.h>
 #include <unistd.h>
+#include <termios.h>
 
 // Prueft eine ganze Zahl innerhalb des erlaubten Bereichs
 bool parseNumber(const std::string &text, int minimum, int maximum, int &number)
@@ -48,6 +49,32 @@ bool readInput(const std::string &prompt, std::string &text)
 {
     std::cout << prompt << std::flush;
     return static_cast<bool>(std::getline(std::cin, text));
+}
+
+// Liest das Passwort (nicht angezeigt)
+bool readPassword(const std::string &prompt, std::string &password)
+{
+    std::cout << prompt << std::flush;
+
+    termios oldSettings;
+    bool isTerminal = tcgetattr(STDIN_FILENO, &oldSettings) == 0;
+
+    if (isTerminal)
+    {
+        termios newSettings = oldSettings;
+        newSettings.c_lflag &= ~ECHO;
+        tcsetattr(STDIN_FILENO, TCSANOW, &newSettings);
+    }
+
+    bool ok = static_cast<bool>(std::getline(std::cin, password));
+
+    if (isTerminal)
+    {
+        tcsetattr(STDIN_FILENO, TCSANOW, &oldSettings);
+        std::cout << '\n';
+    }
+
+    return ok;
 }
 
 // Benutzernamen: 1 bis 8 Zeichen, nur a-z und 0-9
@@ -102,7 +129,7 @@ bool login(int socketFd)
     std::string username;
     std::string password;
 
-    if (!readUsername("Benutzername: ", username) || !readInput("Passwort: ", password))
+    if (!readUsername("Benutzername: ", username) || !readPassword("Passwort: ", password))
     {
         return false;
     }
