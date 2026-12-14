@@ -38,7 +38,7 @@ bool login(int socketFd)
         return false;
     }
 
-    if (!readInput("Passwort: ", password))
+    if (!readPassword("Passwort: ", password))
     {
         return false;
     }
