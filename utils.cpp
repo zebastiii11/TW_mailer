@@ -1,6 +1,6 @@
 #include "utils.h"
 
-// Prueft eine ganze Zahl innerhalb des erlaubten Bereichs
+// Prüft eine ganze Zahl innerhalb des erlaubten Bereichs
 bool parseNumber(const std::string &text, int minimum, int maximum, int &number)
 {
     if (text.empty())

@@ -12,9 +12,9 @@ bool sendAll(int socketFd, const std::string &text)
     {
         ssize_t sent = send(socketFd, text.data() + totalSent, text.size() - totalSent, MSG_NOSIGNAL);
 
-        if (sent == -1 && errno == EINTR)
+        if (sent == -1 && errno == EINTR)   // Signal unterbrochen
         {
-            continue;
+            continue;   // erneut versuchen
         }
 
         if (sent <= 0)
@@ -37,7 +37,7 @@ bool receiveLine(int socketFd, std::string &line)
     {
         ssize_t received = recv(socketFd, &character, 1, 0);
 
-        if (received == -1 && errno == EINTR)
+        if (received == -1 && errno == EINTR) // Signal unterbrochen
         {
             continue;
         }

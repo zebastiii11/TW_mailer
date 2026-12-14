@@ -11,7 +11,7 @@
 #include <unistd.h>
 
 // Erstellt einen TCP-Socket, der auf allen Schnittstellen am Port lauscht
-static int createServerSocket(int port)
+int createServerSocket(int port)
 {
     int serverFd = socket(AF_INET, SOCK_STREAM, 0);
 
@@ -30,7 +30,7 @@ static int createServerSocket(int port)
     address.sin_addr.s_addr = htonl(INADDR_ANY);
     address.sin_port = htons(port);
 
-    if (bind(serverFd, reinterpret_cast<sockaddr *>(&address), sizeof(address)) == -1 ||
+    if (bind(serverFd, (sockaddr *)&address, sizeof(address)) == -1 ||
         listen(serverFd, 5) == -1)
     {
         std::perror("bind/listen");
@@ -41,7 +41,7 @@ static int createServerSocket(int port)
     return serverFd;
 }
 
-// Laeuft in einem eigenen Thread, ein Thread pro Client
+// Läuft in einem eigenen Thread, ein Thread pro Client
 static void runClient(int clientFd, std::string clientIp)
 {
     handleClient(clientFd, clientIp);
@@ -87,7 +87,7 @@ int main(int argc, char *argv[])
     {
         sockaddr_in clientAddress{};
         socklen_t addressLength = sizeof(clientAddress);
-        int clientFd = accept(serverFd, reinterpret_cast<sockaddr *>(&clientAddress), &addressLength);
+        int clientFd = accept(serverFd, (sockaddr *)&clientAddress, &addressLength);
 
         if (clientFd == -1)
         {

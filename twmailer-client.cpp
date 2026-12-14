@@ -22,7 +22,7 @@ int main(int argc, char *argv[])
 
     int port;
 
-    if (!parseNumber(argv[2], 1, 65535, port))
+    if (!parseNumber(argv[2], 1, 65535, port))  // Port prüfen
     {
         std::cerr << "Ungueltiger Port: erlaubt sind 1 bis 65535.\n";
         return 1;
@@ -30,7 +30,7 @@ int main(int argc, char *argv[])
 
     // Serveradresse vorbereiten
     sockaddr_in serverAddress{};
-    serverAddress.sin_family = AF_INET;
+    serverAddress.sin_family = AF_INET; // Adressfamilie verwendet IPv4
     serverAddress.sin_port = htons(port);
 
     if (inet_pton(AF_INET, argv[1], &serverAddress.sin_addr) != 1)
@@ -49,7 +49,7 @@ int main(int argc, char *argv[])
     }
 
     // Verbindung zum Server herstellen.
-    if (connect(socketFd, reinterpret_cast<sockaddr *>(&serverAddress), sizeof(serverAddress)) == -1)
+    if (connect(socketFd, (sockaddr *)&serverAddress, sizeof(serverAddress)) == -1)
     {
         std::perror("connect");
         close(socketFd);
@@ -101,7 +101,7 @@ int main(int argc, char *argv[])
 
         if (!success)
         {
-            // Bei Eingabeende nach Moeglichkeit sauber abmelden
+            // Bei Eingabeende nach Möglichkeit sauber abmelden
             if (std::cin.eof())
             {
                 if (!sendAll(socketFd, "QUIT\n"))

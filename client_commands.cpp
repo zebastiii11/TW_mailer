@@ -38,7 +38,7 @@ bool login(int socketFd)
         return false;
     }
 
-    if (!readPassword("Passwort: ", password))
+    if (!readInput("Passwort: ", password))
     {
         return false;
     }
@@ -60,7 +60,7 @@ bool sendMessage(int socketFd)
     std::string subject;
     std::string line;
 
-    if (!readUsername("Empfaenger: ", receiver))
+    if (!readUsername("Empfänger: ", receiver))
     {
         return false;
     }
