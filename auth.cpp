@@ -13,10 +13,10 @@ static std::map<std::string, std::time_t> blockedUntil;
 
 static std::mutex authMutex;
 
-// Prueft Benutzername und Passwort am LDAP-Server der FH
+// Prüft Benutzername und Passwort am LDAP-Server der FH
 static bool checkCredentials(const std::string &username, const std::string &password)
 {
-    // Ein leeres Passwort waere ein anonymer Bind und wuerde immer klappen
+    // Verhindert leeres passwort und leeren User
     if (username.empty() || password.empty())
     {
         return false;
@@ -38,7 +38,7 @@ static bool checkCredentials(const std::string &username, const std::string &pas
     credentials.bv_val = const_cast<char *>(password.c_str());
     credentials.bv_len = password.size();
 
-    // Zuerst Verbindung verschluesseln, dann mit Benutzer und Passwort anmelden
+    // Zuerst Verbindung verschlüsseln, dann mit Benutzer und Passwort anmelden
     int result = ldap_start_tls_s(ldap, nullptr, nullptr);
 
     if (result == LDAP_SUCCESS)
@@ -55,7 +55,7 @@ static bool checkCredentials(const std::string &username, const std::string &pas
     return result == LDAP_SUCCESS;
 }
 
-// Laedt gespeicherte Sperren, wird beim Start vor allen Threads aufgerufen
+// Lädt gespeicherte Sperren, wird beim Start vor allen Threads aufgerufen
 void initBlacklist(const std::string &path)
 {
     blacklistFile = path;

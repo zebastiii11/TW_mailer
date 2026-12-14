@@ -57,7 +57,7 @@ static bool handleSend(Session &session)
         file << session.user << '\n' << receiver << '\n' << subject << '\n';
     }
 
-    // Text immer bis zum Punkt lesen, auch bei ERR, damit das Protokoll synchron bleibt
+    // Text immer bis zum Punkt lesen, auch bei ERR
     bool connected = true;
 
     while (true)

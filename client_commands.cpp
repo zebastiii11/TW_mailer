@@ -6,7 +6,7 @@
 #include <climits>
 #include <iostream>
 
-// true bedeutet: gueltige Antwort gelesen, auch wenn sie ERR lautet.
+// true bedeutet: gültige Antwort gelesen, auch wenn sie ERR lautet.
 // false bedeutet: Verbindungsfehler oder unerwartete Antwort.
 bool receiveStatus(int socketFd)
 {

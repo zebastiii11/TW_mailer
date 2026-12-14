@@ -32,6 +32,7 @@ int createServerSocket(int port)
 
     if (bind(serverFd, (sockaddr *)&address, sizeof(address)) == -1 ||
         listen(serverFd, 5) == -1)
+    if (bind(serverFd, reinterpret_cast<sockaddr *>(&address), sizeof(address)) == -1 || listen(serverFd, 5) == -1)
     {
         std::perror("bind/listen");
         close(serverFd);
@@ -41,6 +42,7 @@ int createServerSocket(int port)
     return serverFd;
 }
 
+// Läuft in einem eigenen Thread, ein Thread pro Client
 // Läuft in einem eigenen Thread, ein Thread pro Client
 static void runClient(int clientFd, std::string clientIp)
 {
