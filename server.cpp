@@ -43,7 +43,6 @@ int createServerSocket(int port)
 }
 
 // Läuft in einem eigenen Thread, ein Thread pro Client
-// Läuft in einem eigenen Thread, ein Thread pro Client
 static void runClient(int clientFd, std::string clientIp)
 {
     handleClient(clientFd, clientIp);
@@ -101,7 +100,7 @@ int main(int argc, char *argv[])
         inet_ntop(AF_INET, &clientAddress.sin_addr, clientIp, sizeof(clientIp));
         std::cout << "Client verbunden: " << clientIp << std::endl;
 
-        // detach: der Thread laeuft alleine weiter, main wartet sofort auf den naechsten Client
+        // detach: der Thread läuft alleine weiter, main wartet sofort auf den nächsten Client
         std::thread clientThread(runClient, clientFd, std::string(clientIp));
         clientThread.detach();
     }

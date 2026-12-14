@@ -49,8 +49,7 @@ static bool handleSend(Session &session)
     std::ofstream file;
     std::filesystem::path tempPath;
 
-    bool valid = !session.user.empty() && isValidUsername(receiver) && subject.size() <= 80 &&
-                 startMessage(receiver, file, tempPath);
+    bool valid = !session.user.empty() && isValidUsername(receiver) && subject.size() <= 80 && startMessage(receiver, file, tempPath);
 
     if (valid)
     {
@@ -100,7 +99,13 @@ static bool handleSend(Session &session)
         std::cout << "SEND: " << session.user << " -> " << receiver << std::endl;
     }
 
-    return sendAll(session.fd, valid ? "OK\n" : "ERR\n");
+    if(valid){
+            return sendAll(session.fd, "OK\n");
+
+    } else{
+            return sendAll(session.fd, "ERR\n");
+
+    }
 }
 
 static bool handleList(Session &session)
@@ -133,8 +138,7 @@ static bool handleRead(Session &session)
     int number;
     std::ifstream file;
 
-    if (session.user.empty() || !parseNumber(numberText, 1, INT_MAX, number) ||
-        !openMessage(session.user, number, file))
+    if (session.user.empty() || !parseNumber(numberText, 1, INT_MAX, number) || !openMessage(session.user, number, file))
     {
         return sendAll(session.fd, "ERR\n");
     }
@@ -169,8 +173,7 @@ static bool handleDel(Session &session)
 
     int number;
 
-    if (session.user.empty() || !parseNumber(numberText, 1, INT_MAX, number) ||
-        !deleteMessage(session.user, number))
+    if (session.user.empty() || !parseNumber(numberText, 1, INT_MAX, number) || !deleteMessage(session.user, number))
     {
         return sendAll(session.fd, "ERR\n");
     }

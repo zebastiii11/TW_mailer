@@ -120,7 +120,7 @@ bool finishMessage(const std::string &receiver, const fs::path &tempPath)
     std::vector<fs::path> files = getMessageFiles(receiver);
     int lastNumber = 0;
 
-    if (!files.empty() && !parseNumber(files.back().stem().string(), 0, INT_MAX - 1, lastNumber))
+    if (!files.empty() && !parseNumber(files.back().stem().string(), 0, INT_MAX, lastNumber))
     {
         return false;
     }
