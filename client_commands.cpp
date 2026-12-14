@@ -131,11 +131,7 @@ bool listMessages(int socketFd)
 
     int count;
 
-    if (!parseNumber(line, 0, INT_MAX, count))
-    {
-        std::cerr << "Ungueltige Nachrichtenanzahl vom Server.\n";
-        return false;
-    }
+    parseNumber(line, 0, INT_MAX, count);
 
     std::cout << count << " Nachricht(en)\n";
 
