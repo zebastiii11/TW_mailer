@@ -53,7 +53,7 @@ bool login(int socketFd)
     return receiveStatus(socketFd);
 }
 
-// Erfasst eine Nachricht und sendet sie an den Server, Der Absender wird vom Server aus der Sitzung uebernommen
+// Erfasst eine Nachricht und sendet sie an den Server, Der Absender wird vom Server aus der Sitzung übernommen
 bool sendMessage(int socketFd)
 {
     std::string receiver;
@@ -148,7 +148,7 @@ bool listMessages(int socketFd)
     return true;
 }
 
-// READ und DEL benoetigen nur die Nachrichtennummer, der Benutzer wird vom Server aus der Sitzung uebernommen
+// READ und DEL benötigen nur die Nachrichtennummer, der Benutzer wird vom Server aus der Sitzung übernommen
 bool readOrDeleteMessage(int socketFd, const std::string &command)
 {
     std::string numberText;

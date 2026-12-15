@@ -93,7 +93,7 @@ static bool isBlocked(const std::string &ip)
     return blockedUntil.count(ip) > 0 && blockedUntil[ip] > std::time(nullptr);
 }
 
-// Zaehlt Fehlversuche pro Benutzer und IP, nach 3 wird die IP fuer 60 Sekunden gesperrt
+// Zählt Fehlversuche pro Benutzer und IP, nach 3 wird die IP fuer 60 Sekunden gesperrt
 static void recordResult(const std::string &ip, const std::string &username, bool success)
 {
     std::lock_guard<std::mutex> lock(authMutex);
@@ -124,7 +124,7 @@ bool tryLogin(const std::string &ip, const std::string &username, const std::str
         return false;
     }
 
-    // LDAP ausserhalb des Mutex, damit andere Clients nicht auf den Server warten muessen
+    // LDAP außerhalb des Mutex, damit andere Clients nicht auf den Server warten muessen
     bool success = checkCredentials(username, password);
     recordResult(ip, username, success);
     return success;
