@@ -22,13 +22,13 @@ bool readPassword(const std::string &prompt, std::string &password)
     std::cout << prompt << std::endl;
 
     termios oldSettings;
-    bool isTerminal = tcgetattr(STDIN_FILENO, &oldSettings) == 0;
+    bool isTerminal = tcgetattr(STDIN_FILENO, &oldSettings) == 0;   // aktuelle Terminaleisntellugnen lesen und in old settigns schreiben
 
     if (isTerminal)
     {
         termios newSettings = oldSettings;
-        newSettings.c_lflag &= ~ECHO;
-        tcsetattr(STDIN_FILENO, TCSANOW, &newSettings);
+        newSettings.c_lflag &= ~ECHO;   // ECHO Flag ausschalten, also die Anzeige getippter Zeichen
+        tcsetattr(STDIN_FILENO, TCSANOW, &newSettings); // geänderte Einstellungen übernehmen
     }
 
     bool ok = true;
@@ -40,7 +40,7 @@ bool readPassword(const std::string &prompt, std::string &password)
 
     if (isTerminal)
     {
-        tcsetattr(STDIN_FILENO, TCSANOW, &oldSettings);
+        tcsetattr(STDIN_FILENO, TCSANOW, &oldSettings); // alte Einstellungen wiederhergestellt
         std::cout << '\n';
     }
 

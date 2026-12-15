@@ -4,13 +4,13 @@
 #include <cerrno>
 #include <sys/socket.h>
 
-bool sendAll(int socketFd, const std::string &text)
+bool sendAll(int socketFd, const std::string &text) //sämtliche Bytes über Socket versenden
 {
-    std::size_t totalSent = 0;
+    std::size_t totalSent = 0;  // Byte Anzahl zu senden von text
 
-    while (totalSent < text.size())
+    while (totalSent < text.size()) // solange Bytes fehlen, weiter senden
     {
-        ssize_t sent = send(socketFd, text.data() + totalSent, text.size() - totalSent, MSG_NOSIGNAL);
+        ssize_t sent = send(socketFd, text.data() + totalSent, text.size() - totalSent, MSG_NOSIGNAL);  // wv Bytes hat der Aufruf übernommen
 
         if (sent == -1 && errno == EINTR)   // Signal unterbrochen
         {
@@ -28,21 +28,23 @@ bool sendAll(int socketFd, const std::string &text)
     return true;
 }
 
-bool receiveLine(int socketFd, std::string &line)
+bool receiveLine(int socketFd, std::string &line)   // eien line bekommen
 {
     line.clear();
     char character;
 
     while (true)
     {
-        ssize_t received = recv(socketFd, &character, 1, 0);
+        ssize_t received = recv(socketFd, &character, 1, 0);    // höhstens einen Byte empfangen
 
         if (received == -1 && errno == EINTR) // Signal unterbrochen
         {
             continue;
         }
 
-        if (received <= 0)
+        // 0: Gegenseite hat das Senden beendet.
+        // -1: Empfangsfehler.
+        if (received <= 0)  // Empfangsfehler
         {
             return false;
         }
@@ -52,6 +54,6 @@ bool receiveLine(int socketFd, std::string &line)
             return true;
         }
 
-        line += character;
+        line += character;  // empfangene Zeichen anhängen
     }
 }

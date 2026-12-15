@@ -60,7 +60,7 @@ bool sendMessage(int socketFd)
     std::string subject;
     std::string line;
 
-    if (!readUsername("Empfänger: ", receiver))
+    if (!readUsername("Empfänger: ", receiver)) // Benutzernamen des Empfängers einlesen
     {
         return false;
     }
@@ -135,7 +135,7 @@ bool listMessages(int socketFd)
 
     std::cout << count << " Nachricht(en)\n";
 
-    for (int index = 0; index < count; ++index)
+    for (int index = 0; index < count; ++index) // jede line ausgeben
     {
         if (!receiveLine(socketFd, line))
         {
@@ -158,12 +158,12 @@ bool readOrDeleteMessage(int socketFd, const std::string &command)
 
     while (true)
     {
-        if (!readInput("Nachrichtennummer (ab 1): ", numberText))
+        if (!readInput("Nachrichtennummer (ab 1): ", numberText))   // Nummer einlesen und prüfen
         {
             return false;
         }
 
-        if (parseNumber(numberText, 1, INT_MAX, number))
+        if (parseNumber(numberText, 1, INT_MAX, number))    // prüft ob gültige Zahl
         {
             break;
         }

@@ -31,16 +31,16 @@ int main(int argc, char *argv[])
     // Serveradresse vorbereiten
     sockaddr_in serverAddress{};
     serverAddress.sin_family = AF_INET; // Adressfamilie verwendet IPv4
-    serverAddress.sin_port = htons(port);
+    serverAddress.sin_port = htons(port);   // sin_port speichert Zielport und htons() wandelt in Netzwerk Byte Reihenfolge um
 
-    if (inet_pton(AF_INET, argv[1], &serverAddress.sin_addr) != 1)
+    if (inet_pton(AF_INET, argv[1], &serverAddress.sin_addr) != 1)  //IP Adresse in binäre Darstellung umwandeln nach serverAddress.sin_addr
     {
         std::cerr << "Ungueltige IPv4-Adresse.\n";
         return 1;
     }
 
     // TCP-Socket erstellen.
-    int socketFd = socket(AF_INET, SOCK_STREAM, 0);
+    int socketFd = socket(AF_INET, SOCK_STREAM, 0); // AF_INET - ipv4;
 
     if (socketFd == -1)
     {
@@ -102,7 +102,7 @@ int main(int argc, char *argv[])
         if (!success)
         {
             // Bei Eingabeende nach Möglichkeit sauber abmelden
-            if (std::cin.eof())
+            if (std::cin.eof()) // noch QUIT senden
             {
                 if (!sendAll(socketFd, "QUIT\n"))
                 {
