@@ -6,11 +6,10 @@
 #include <mutex>
 
 namespace fs = std::filesystem;
-
 static fs::path spoolDirectory;
 static int tempCounter = 0;
 
-// Schuetzt das Spool-Verzeichnis, wenn mehrere Threads gleichzeitig zugreifen
+// Schützt das Spool-Verzeichnis, wenn mehrere Threads gleichzeitig zugreifen
 static std::mutex mailboxMutex;
 
 bool initMailbox(const std::string &directory)
@@ -51,7 +50,7 @@ std::vector<std::string> listSubjects(const std::string &user)
         std::ifstream file(path);
         std::string line;
 
-        // Zeile 1 Absender, Zeile 2 Empfaenger, Zeile 3 Betreff
+        // Zeile 1 Absender, Zeile 2 Empfänger, Zeile 3 Betreff
         std::getline(file, line);
         std::getline(file, line);
         std::getline(file, line);

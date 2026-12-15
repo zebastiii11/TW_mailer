@@ -19,6 +19,7 @@ bool parseNumber(const std::string &text, int minimum, int maximum, int &number)
 
         int digit = character - '0';
 
+        //checken ob über maximum, overflow protected (nicht speichern)
         if (result > (maximum - digit) / 10)
         {
             return false;

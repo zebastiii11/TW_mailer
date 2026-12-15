@@ -41,6 +41,7 @@ static bool checkCredentials(const std::string &username, const std::string &pas
     // Zuerst Verbindung verschlüsseln, dann mit Benutzer und Passwort anmelden
     int result = ldap_start_tls_s(ldap, nullptr, nullptr);
 
+    //bind
     if (result == LDAP_SUCCESS)
     {
         result = ldap_sasl_bind_s(ldap, userDn.c_str(), LDAP_SASL_SIMPLE, &credentials, nullptr, nullptr, nullptr);
